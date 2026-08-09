@@ -2,7 +2,7 @@ import { lstatSync, mkdtempSync, readFileSync, statSync, symlinkSync, writeFileS
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { AssistantMessage } from "@earendil-works/pi-ai";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AgentSession, AgentSessionEvent } from "../src/core/agent-session.js";
 import { SettingsManager } from "../src/core/settings-manager.js";
 import {
@@ -94,6 +94,11 @@ class FakeAgentSession {
 		await this.disposeCallback?.();
 	}
 }
+
+beforeEach(() => {
+	// Keep the repository's offline test environment from masking telemetry behavior.
+	vi.stubEnv("PI_OFFLINE", "0");
+});
 
 afterEach(() => {
 	vi.unstubAllEnvs();
